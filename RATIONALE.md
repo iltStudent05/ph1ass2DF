@@ -1,0 +1,17 @@
+# Design Rationale
+
+## HTML Structure
+
+The site uses a standard HTML5 semantic skeleton on every page. A `<header>` wraps the site title and primary `<nav>`, giving browsers and screen readers an immediately recognisable landmark. `<main id="main">` appears exactly once per page and holds all the page-specific content, divided into `<section>` elements—one for the welcome introduction, one for the genres list, and one for the currently-reading feature. Inside the featured-book section I used an `<article>` element because the book card is a self-contained, independently meaningful piece of content. A `<footer>` closes the page with the copyright notice. Heading levels follow a strict hierarchy: one `<h1>` for the primary page title, `<h2>` for major sections, and `<h3>` for the book title inside its card. This keeps the document outline logical even without CSS applied.
+
+## CSS Approach
+
+All styles live in a single `assets/css/styles.css` file, organised into six clearly labelled sections: variables, base/reset, accessibility helpers, layout, components, and media queries. CSS custom properties (`:root` variables) store the color palette, spacing scale, and max-width, making it straightforward to update the design from one place. Flexbox is the sole layout mechanism—it is well-supported, requires no build step, and is sufficient for a two-page site. The header uses `display: flex` with `flex-direction: column` on small screens and switches to `flex-direction: row` at 768 px. The book card follows the same pattern, stacking on mobile and going side-by-side on wider viewports. Naming follows a BEM-inspired convention (`.site-header`, `.nav-list`, `.book-card`) to keep selectors flat and readable.
+
+## Accessibility
+
+Every `<img>` carries a meaningful `alt` attribute describing its content (decorative images would use `alt=""`). A visually-hidden skip link (`<a class="skip-link" href="#main">Skip to main content</a>`) is the first focusable element in the DOM; it becomes visible on keyboard focus so users can bypass the header navigation. `<main>` is identified with `id="main"` to match the skip link target and to expose the ARIA `main` landmark. The `<nav>` element carries an `aria-label="Primary navigation"` to distinguish it from any future secondary navs. The active page link is marked with `aria-current="page"`. Focus outlines are preserved via `:focus-visible` with a high-contrast accent colour rather than the browser default, ensuring keyboard users always see where focus is. Text colours are chosen to meet WCAG AA contrast ratios—dark text (`#1a1a1a`) on a white background and white text on the dark primary blue (`#1a4f72`).
+
+## Responsive Strategy
+
+The stylesheet is written mobile-first: default styles target small screens (320 px and up) and two `min-width` media queries progressively enhance the layout for larger viewports. At **768 px** the header switches from a stacked column to a horizontal row with the title on the left and navigation on the right; the book card also switches from vertical stacking to a horizontal row so the cover image sits beside the description. At **1024 px** the main content and header receive increased horizontal padding, taking advantage of the extra space without the content stretching uncomfortably wide. `max-width: var(--max-width)` with `margin: 0 auto` on `<main>` prevents lines from becoming too long on very wide monitors. Images use `max-width: 100%` to prevent overflow on any screen size.
