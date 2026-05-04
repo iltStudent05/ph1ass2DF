@@ -4,7 +4,7 @@
    2. Base / Reset
    3. Accessibility
    4. Layout  (header, main, footer)
-   5. Components (nav, genre-list, book-card)
+   5. Components (nav, lists, cards, photos)
    6. Media Queries
 ============================================= */
 
@@ -162,13 +162,15 @@ main {
 }
 
 .genres-section h2,
-.featured-book h2 {
+.featured-book h2,
+.hobbies-section h2,
+.goals-section h2 {
   font-size: clamp(1.2rem, 3vw, 1.6rem);
   color: var(--color-primary);
   margin-bottom: var(--spacing-sm);
 }
 
-/* Genre list */
+/* Genre list (index page) */
 .genre-list {
   list-style: disc;
   padding-left: var(--spacing-lg);
@@ -179,7 +181,7 @@ main {
   margin-bottom: var(--spacing-sm);
 }
 
-/* Book card */
+/* Book card (index page) */
 .book-card {
   display: flex;
   flex-direction: column;
@@ -207,6 +209,40 @@ main {
   color: var(--color-text-muted);
 }
 
+/* Profile & hobbies photos (about page) */
+.profile-photo {
+  width: 100%;
+  max-width: 240px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-bottom: var(--spacing-md);
+}
+
+.hobbies-photo {
+  width: 100%;
+  max-width: 480px;
+  border-radius: var(--radius);
+  object-fit: cover;
+  margin-top: var(--spacing-sm);
+}
+
+.intro-section p,
+.hobbies-section p,
+.goals-section p {
+  color: var(--color-text-muted);
+}
+
+/* Goals list (about page) */
+.goals-list {
+  list-style: disc;
+  padding-left: var(--spacing-lg);
+  color: var(--color-text-muted);
+}
+
+.goals-list li {
+  margin-bottom: var(--spacing-sm);
+}
+
 /* ── 6. Media Queries (mobile-first) ──────── */
 
 /* Medium screens: 768px+ */
@@ -228,6 +264,12 @@ main {
 
   .book-cover {
     flex-shrink: 0;
+  }
+
+  .profile-photo {
+    float: left;
+    margin-right: var(--spacing-lg);
+    margin-bottom: var(--spacing-sm);
   }
 }
 
