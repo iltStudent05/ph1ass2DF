@@ -3,21 +3,66 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Home</title>
+    <title>Home | Donavan Francis</title>
+    <link rel="stylesheet" href="assets/css/styles.css" />
   </head>
   <body>
-    <header>
-      <nav>
-        <a href="index.html">Home</a>
-        <a href="about.html">About</a>
+    <a class="skip-link" href="#main">Skip to main content</a>
+
+    <header class="site-header">
+      <p class="site-title">Donavan Francis</p>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <ul class="nav-list">
+          <li><a href="index.html" aria-current="page">Home</a></li>
+          <li><a href="about.html">About</a></li>
+        </ul>
       </nav>
     </header>
-    <main>
-      <h1>Welcome to My Website</h1>
-      <p>
-        I am a developing software engineer, and this is a site I am building to
-        showcase my work.
-      </p>
+
+    <main id="main">
+      <section class="intro-section">
+        <h1>Welcome to my Website!</h1>
+        <p>Here I will tell you about my love of books.</p>
+      </section>
+
+      <section class="genres-section">
+        <h2>Favourite Genres</h2>
+        <p>Some notable genres that I enjoy are:</p>
+        <ul class="genre-list">
+          <li>Fantasy</li>
+          <li>Psychology</li>
+          <li>Emerging Technologies</li>
+          <li>Neuroscience</li>
+          <li>Sci-Fi</li>
+          <li>Lit-RPG</li>
+          <li>Epic Fantasy</li>
+        </ul>
+      </section>
+
+      <section class="featured-book">
+        <h2>Currently Reading</h2>
+        <article class="book-card">
+          <img
+            src="assets/img/book.jpg"
+            alt="Cover of Dungeon Crawler Carl Book 6"
+            class="book-cover"
+          />
+          <div class="book-details">
+            <h3>Dungeon Crawler Carl (Book 6)</h3>
+            <p>
+              This is a sci-fi adventure book about an alien takeover where they
+              give Earth's population a chance to defend themselves by entering
+              and completing a multi-level dungeon. The story focuses around
+              Carl and his ex-girlfriend's cat, Donut. And it gets quite
+              interesting from there.
+            </p>
+          </div>
+        </article>
+      </section>
     </main>
+
+    <footer class="site-footer">
+      <p>&copy; 2026 Donavan Francis</p>
+    </footer>
   </body>
 </html>
