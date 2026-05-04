@@ -265,12 +265,6 @@ main {
   .book-cover {
     flex-shrink: 0;
   }
-
-  .profile-photo {
-    float: left;
-    margin-right: var(--spacing-lg);
-    margin-bottom: var(--spacing-sm);
-  }
 }
 
 /* Large screens: 1024px+ */
